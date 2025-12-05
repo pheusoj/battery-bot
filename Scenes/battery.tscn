@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://dtd65bao6dhpp"]
+
+[ext_resource type="Script" uid="uid://ilh5goxh8g2l" path="res://Scripts/battery.gd" id="1_mjabg"]
+[ext_resource type="Texture2D" uid="uid://bndc5nj272vmy" path="res://Sprites/batterySS.png" id="2_23u8t"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mxnnr"]
+radius = 3.0
+height = 12.0
+
+[node name="battery" type="RigidBody2D" groups=["Battery"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_mjabg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_mxnnr")
+debug_color = Color(0.6654624, 0.51048607, 0.10866999, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-5, -3)
+texture = ExtResource("2_23u8t")
+centered = false

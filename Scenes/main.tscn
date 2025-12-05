@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=3 uid="uid://ce4nrtjsr8qys"]
+
+[ext_resource type="Script" uid="uid://bmtysg5a7qtai" path="res://Scripts/levels/main.gd" id="1_21xkr"]
+[ext_resource type="PackedScene" uid="uid://bwpspcngdn6hg" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://dtd65bao6dhpp" path="res://Scenes/battery.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://to2od035xsmy" path="res://Scenes/box.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://d1bkvvtldi4le" path="res://Scenes/door.tscn" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://dcmin1l58qa2t" path="res://Scenes/level_anim.tscn" id="5_kry3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8gbba"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjvhh"]
+
+[node name="level0" type="Node2D"]
+script = ExtResource("1_21xkr")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("1_jjgbg")]
+position = Vector2(-309, 22)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." groups=["Ground"]]
+position = Vector2(196, 175)
+scale = Vector2(-15.700369, -2.952768)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+shape = SubResource("RectangleShape2D_8gbba")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." groups=["Ground"]]
+position = Vector2(-272, 19)
+scale = Vector2(1, 4.119999)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+shape = SubResource("RectangleShape2D_8gbba")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." groups=["Ground"]]
+position = Vector2(-196.99998, 124.00001)
+scale = Vector2(-24.056131, 8.060606)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_jjvhh")
+
+[node name="battery" parent="." instance=ExtResource("2_bo1nx")]
+position = Vector2(-86, 15)
+
+[node name="box" parent="." instance=ExtResource("3_8gbba")]
+position = Vector2(-95, 1)
+
+[node name="door" parent="." instance=ExtResource("4_jjvhh")]
+position = Vector2(297, 125)
+
+[node name="battery2" parent="." instance=ExtResource("2_bo1nx")]
+position = Vector2(-35, 21)
+
+[node name="levelAnim" parent="." instance=ExtResource("5_kry3j")]

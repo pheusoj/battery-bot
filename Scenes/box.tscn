@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3 uid="uid://to2od035xsmy"]
+
+[ext_resource type="Script" uid="uid://beh4hfvvpn2k8" path="res://Scripts/box.gd" id="1_xkb4e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ego7h"]
+size = Vector2(20.668903, 20.671871)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xkb4e"]
+size = Vector2(79.125, 46.9375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jyye"]
+size = Vector2(6, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y6vpp"]
+size = Vector2(6, 20)
+
+[node name="box" type="RigidBody2D" node_paths=PackedStringArray("areaTop", "areaLeft", "areaRight") groups=["Box"]]
+script = ExtResource("1_xkb4e")
+areaTop = NodePath("AreaTop")
+areaLeft = NodePath("AreaLeft")
+areaRight = NodePath("AreaRight")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.007740188, 0.001998621)
+scale = Vector2(3.8712976, 3.8701866)
+shape = SubResource("RectangleShape2D_ego7h")
+debug_color = Color(0.13681456, 0.53415054, 0.9568916, 0.41960785)
+
+[node name="AreaTop" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaTop"]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_xkb4e")
+debug_color = Color(0.8666667, 0.3372549, 0.30588236, 0.41960785)
+
+[node name="AreaLeft" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaLeft"]
+position = Vector2(-37, 40)
+shape = SubResource("RectangleShape2D_2jyye")
+debug_color = Color(0.8666667, 0.3372549, 0.30588236, 0.41960785)
+
+[node name="AreaRight" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaRight"]
+position = Vector2(37, 40)
+shape = SubResource("RectangleShape2D_y6vpp")
+debug_color = Color(0.8666667, 0.3372549, 0.30588236, 0.41960785)

@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bhb3vkdvjscuh"]
+
+[ext_resource type="PackedScene" uid="uid://bwpspcngdn6hg" path="res://Scenes/player.tscn" id="1_ucdhh"]
+[ext_resource type="PackedScene" uid="uid://d1bkvvtldi4le" path="res://Scenes/door.tscn" id="2_oylv5"]
+[ext_resource type="PackedScene" uid="uid://dtd65bao6dhpp" path="res://Scenes/battery.tscn" id="3_oylv5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w2ac1"]
+size = Vector2(446, 208)
+
+[node name="level2" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1, 155)
+shape = SubResource("RectangleShape2D_w2ac1")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("1_ucdhh")]
+position = Vector2(-212, 33)
+
+[node name="door" parent="." instance=ExtResource("2_oylv5")]
+position = Vector2(186, 31)
+
+[node name="battery" parent="." instance=ExtResource("3_oylv5")]
+position = Vector2(74, 24)
